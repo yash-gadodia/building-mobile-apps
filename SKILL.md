@@ -1,13 +1,13 @@
 ---
-name: building-ios-apps
-description: Use when starting, scaffolding, planning, or building a new iOS (or cross-platform) app with Expo + React Native + Supabase — covers project setup, the RN fidelity traps, the Supabase RLS security model, testing discipline, native-module rebuilds, the simulator dev loop, and the go-live checklist. Also use when a session produces a reusable, non-obvious lesson worth carrying to the next app.
+name: building-mobile-apps
+description: Use when starting, scaffolding, building or shipping an iOS or Android app with Expo + React Native + Supabase, or when submitting to the App Store (App Store Connect, TestFlight) or Google Play (Play Console). Covers project setup, the RN fidelity traps, the Supabase RLS security model, testing discipline, native-module rebuilds, the simulator dev loop, the go-live checklist, and first-release steps and gotchas for both stores. Also use when a session produces a reusable, non-obvious lesson worth carrying to the next app.
 ---
 
-# Building iOS apps (Expo + React Native + Supabase)
+# Building mobile apps: iOS + Android (Expo + React Native + Supabase)
 
 **Core principle: each app should be easier to build than the last.** This is the accumulated, *transferable* playbook distilled across apps (seed: Parallax, a Gen-Z couples app). Apply it on day one so you never re-pay for a lesson already learned. When a session teaches something non-obvious, **append it** (see *Capturing learnings*).
 
-`LEARNINGS.md` (next to this file) is the running cross-project log — read it too; it's the long tail this file summarizes.
+**Shipping to the stores:** `PLAYBOOK.md` §4 to §9 cover App Store Connect, §11 covers Google Play's first release. `LEARNINGS.md` (next to this file) is the running cross-project log — read it too; it's the long tail this file summarizes.
 
 ## The stack that works
 

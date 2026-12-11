@@ -1,4 +1,4 @@
-# The Playbook — Expo/React Native → App Store, end to end
+# The Playbook — Expo/React Native → App Store + Google Play, end to end
 
 The ordered launch guide, distilled from shipping **Parallax** (a couples app: Expo + React Native + Supabase → TestFlight → App Store submission). `SKILL.md` is the build-phase companion (RN traps, testing, RLS); `LEARNINGS.md` is the gotcha log. This file is the **spine**: follow it top-to-bottom for the next app and nothing about launch is archaeology.
 
@@ -16,6 +16,7 @@ Everything here was actually done for Parallax. Where a step is app-specific, it
 8. [Legal + compliance](#8-legal--compliance)
 9. [Review prep](#9-review-prep)
 10. [Multi-agent / two-session hygiene](#10-multi-agent--two-session-hygiene)
+11. [Google Play: first release](#11-google-play-first-release)
 
 ---
 
@@ -265,3 +266,21 @@ Running parallel Claude sessions/agents on one repo shipped Parallax fast — wi
 ---
 
 *When launch teaches you something new, append it to `LEARNINGS.md` and fold it back into the right chapter here. The point is that the next app's go-live is a checklist, not a discovery process.*
+
+## 11. Google Play: first release
+
+The Play Console dashboard's "Set up your app" list gates itself: some tasks only unlock after others, and "Create and publish a release" stays locked until every task is ticked. Order that works:
+
+1. **Sign-in details (formerly "App access") first.** Target audience and content rating stay locked until it is saved. If any part of the app needs a login, add a review account with username, **password** and instructions. Reviewers cannot create accounts, so for email-OTP apps give them a fixed review code. Missing the password is a common rejection: the row summary reads "Username/phone number, password, instructions" only when it is there.
+2. **Declarations:** ads, advertising ID, government, financial, health, data safety (a deletion URL is required when accounts exist), target audience, trader status.
+3. **Content rating (IARC):** email, category ("All other app types" for most utility apps), then a short Yes/No questionnaire; the result shows per rating authority before you Save. Ticking the IARC terms is accepting a third-party agreement for the company, so get the owner's explicit yes first.
+4. **Default store listing:** name (30), short description (80), full description (4000), 512x512 icon, 1024x500 feature graphic, 2 to 8 phone screenshots, plus the AI-generated-assets declaration.
+5. **Store settings:** category, contact email, website (phone optional).
+6. **Production track:** Countries/regions tab > Add > select all > Save. Then Create new release > **Add from library** (the bundle you already put on internal testing) > release notes inside `<en-XX>` tags > Next > Save.
+7. **Publishing overview > "Submit N changes for review".** With managed publishing off, approval publishes at once. Google quotes up to 7 days for a new app.
+
+Notes:
+- Organisation developer accounts do not get the 12-testers/14-day closed-test gate; personal accounts created after Nov 2023 do. If the dashboard shows no closed-test task, production is open.
+- An Android bundle needs no Apple account: prove the pipeline on internal testing first, then promote the same versionCode.
+- Browser-driving gotchas are in `LEARNINGS.md` ("Google Play Console").
+

@@ -36,7 +36,11 @@ The app is built to run as a zero-setup demo (gated stubs). This is the ordered 
 - [ ] Full account deletion incl. the Supabase **Auth** record (a `service_role` step beyond the data delete).
 - [ ] Cost budgets/alerts (AI + Supabase + EAS).
 
-## 7. Before public launch
+## 7. Store submission
+- [ ] iOS: privacy label, age rating, availability, review notes (demo account or "sign-in optional" notes), App Compliance declarations (medical device, EU DSA), then submit with release type chosen.
+- [ ] Android: Play Console tasks in the order in `PLAYBOOK.md` §11, production countries, release from the internal bundle, Submit in Publishing overview.
+
+## 8. Before public launch
 - [ ] Staging env (separate Supabase project + EAS preview channel).
 - [ ] Universal (https) deep links if used.
 - [ ] Gate any demo-only RPC (e.g. a solo self-reveal) out of prod.
