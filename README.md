@@ -14,7 +14,7 @@ The exact strings people paste into search, with the fix. Details in `LEARNINGS.
 
 | Error | Fix |
 |---|---|
-| `409 CANNOT_SUBMIT_MISSING_REGULATED_MEDICAL_DEVICE_APP_DECLARATION` | App Store Connect > App Information > App Compliance > Declare Regulated Medical Device > No > Save, then add the version to the submission again. Hits non-health apps too. |
+| `409 CANNOT_SUBMIT_MISSING_REGULATED_MEDICAL_DEVICE_APP_DECLARATION` | App Store Connect > App Information > App Compliance > Declare Regulated Medical Device > No > Save, then add the version to the submission again. Required for Health & Fitness or Medical apps and apps whose age rating declares medical or treatment information. |
 | `ITMS-90186 Invalid Pre-Release Train` + `ITMS-90062 CFBundleShortVersionString must contain a higher version` | The version is already approved, so its train is closed. Bump `expo.version` in app.json; `appVersionSource: "remote"` only bumps the build number. |
 | `409 ENTITY_ERROR.RELATIONSHIP.INVALID` on `subscriptionPrices` | Create the subscription's availability before its prices. |
 | `SUBSCRIPTION_GROUP_SUBMISSION_NOT_ALLOWED` | First subscriptions go in from each subscription's own page ("Add for Review"), not from the group. |
