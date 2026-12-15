@@ -1,13 +1,13 @@
 ---
 name: building-mobile-apps
-description: Use when starting, scaffolding, building or shipping an iOS or Android app with Expo + React Native + Supabase, or when submitting to the App Store (App Store Connect, TestFlight) or Google Play (Play Console). Covers project setup, the RN fidelity traps, the Supabase RLS security model, testing discipline, native-module rebuilds, the simulator dev loop, the go-live checklist, and first-release steps and gotchas for both stores. Also use when a session produces a reusable, non-obvious lesson worth carrying to the next app.
+description: Use when starting, scaffolding, building or shipping an iOS or Android app with Expo + React Native + Supabase, or when submitting to the App Store (App Store Connect, TestFlight) or Google Play (Play Console). Covers project setup, the RN fidelity traps, the Supabase RLS security model, testing discipline, native-module rebuilds, the simulator dev loop, the go-live checklist, first-release steps and gotchas for both stores, and go-to-market (social accounts, short-form reels, preview cards, native post scheduling, campaign links, store copy). Also use when a session produces a reusable, non-obvious lesson worth carrying to the next app.
 ---
 
 # Building mobile apps: iOS + Android (Expo + React Native + Supabase)
 
 **Core principle: each app should be easier to build than the last.** This is the accumulated, *transferable* playbook distilled across apps (seed: Parallax, a Gen-Z couples app). Apply it on day one so you never re-pay for a lesson already learned. When a session teaches something non-obvious, **append it** (see *Capturing learnings*).
 
-**Shipping to the stores:** `PLAYBOOK.md` §4 to §9 cover App Store Connect, §11 covers Google Play's first release. `LEARNINGS.md` (next to this file) is the running cross-project log — read it too; it's the long tail this file summarizes.
+**Shipping to the stores:** `PLAYBOOK.md` §4 to §9 cover App Store Connect, §11 covers Google Play's first release. **Go-to-market** (accounts, reels, preview cards, scheduling, launch day): `references/gtm.md`. `LEARNINGS.md` (next to this file) is the running cross-project log — read it too; it's the long tail this file summarizes.
 
 ## The stack that works
 
@@ -109,7 +109,8 @@ When a session produces a non-obvious lesson — a real root cause, a gotcha, a 
 
 1. One-line entry in this repo's `LEARNINGS.md` (newest first), tagged `[setup] [rn] [supabase] [testing] [native] [workflow]`.
 2. If it's a rule the agent should always follow, fold it into the matching `templates/rules/*.md` so future scaffolds inherit it.
-3. If it's a transferable *pattern*, summarize it in the relevant section above.
+3. If it's a transferable *pattern*, summarize it in the relevant section above. Marketing and launch lessons go in `references/gtm.md`.
+4. Generic wording only (this repo is public): no handles, account or app ids, emails, customer names or secrets. A Stop hook commits and pushes the repo after each turn, with gitleaks run first.
 
 The test: "Would a future app waste time rediscovering this?" If yes, write it down now. Knowledge compounds; rabbit holes shouldn't repeat.
 
