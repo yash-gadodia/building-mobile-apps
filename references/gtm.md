@@ -48,6 +48,23 @@ Each platform's own scheduler covers this. Batch a week: render about 7 reels, t
 - Same time every day beats finding the perfect hour.
 - Official posting APIs (YouTube Data, Instagram Graph, TikTok Content Posting, X) let a server post unattended. TikTok must audit the app before it can post publicly, and X's API is paid, so start this once the format is settled.
 
+### Instagram posting API: the setup order that works
+
+Learned setting up one product's account (Dec 2026). Each step blocks the next, so do them in this order. The owner does every sign-in, accepts every term and clicks every Create; the agent drives the pages between.
+
+1. **One business portfolio per product**, with the Instagram account added to it. The login screen's account picker lists only assets of the portfolio the app belongs to; an account outside it never appears. Never reuse another product's or a client's portfolio.
+2. **Meta developer app**, use cases Instagram API and Pages, attached to that portfolio, contact email the product's own address. It can stay in development mode: an unpublished app can read and publish for accounts that hold a role on it, so no App Review is needed to post to your own account.
+3. **Add the Instagram account as an Instagram Tester** (App roles), then accept the invite from that account (instagram.com > Settings > Apps and websites > Tester invites). Until it is accepted the token step fails.
+4. **Generate the token** from the app dashboard. The first token is short-lived. Exchange it for a long-lived one (about 60 days) with the app secret, and refresh it on a timer before it expires.
+5. **Check it read-only first:** `GET /me?fields=username,media_count`. The username in the reply must be the product's handle before anything is ever posted with that token.
+
+- `debug_token` needs an app token (app id and secret) or a token of one of the app's developers, so token expiry cannot be read with the Instagram token alone.
+- Field names differ between the Instagram login and Facebook login flavours of the API; an unknown field fails the whole call with error #100. Ask for few fields first.
+- A Reel is published from a public `video_url`: create the container, poll until it is `FINISHED`, then publish. The file must be reachable by Meta's servers, so host it first.
+- Secrets never go through chat. The owner copies the token or app secret and the agent reads it from the clipboard straight into the secret store (macOS: `pbpaste` into `security add-generic-password`), reads it back, then clears the clipboard. A value pasted into chat stays in the transcript: rotate it.
+- No Facebook Page is needed for the Instagram login flavour. Old Pages can stay; deleting them gains nothing.
+- TikTok and YouTube each need their own developer app and their own audit before public posts, so until those pass, schedule those two natively (table above) and automate Instagram only.
+
 ## 5. Store listing and release copy
 
 - **What's New is written for the user, not as a changelog**: one line per thing they can now do, in their words, localised for every store language. Ship it with the version PR so it is never written in a rush at submit time.
